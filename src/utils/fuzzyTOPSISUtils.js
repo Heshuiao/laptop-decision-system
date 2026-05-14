@@ -2,7 +2,7 @@ export function groupEstimations(selectedItems, type) {
   const groupedEstimations = {};
   for (const key in selectedItems) {
     const item = selectedItems[key];
-    const { alternative, criteria, expertId, linguisticTermId } = item;
+    const { alternative, criteria } = item;
     const aggregationKey =
       type === "alternatives" ? `a${alternative}-c${criteria}` : `c${criteria}`;
 
@@ -226,37 +226,30 @@ export function distance(idealSolution, alternativesLinguisticTerms) {
 }
 
 export function getClosenessCoefficient(idealSolutionsDistance) {
-  const groupedIdealPositiveSolutionsDistance = groupByCriteria(
-    idealSolutionsDistance.positive
-  );
-  const groupedIdealNegativeSolutionsDistance = groupByCriteria(
-    idealSolutionsDistance.negative
-  );
   const alternativesClosenessCoefficient = {};
 
-  const sumIdealSolutionsDistanceValues = {
-    positive: {},
-    negative: {},
-  };
+  for (const key in idealSolutionsDistance.positive) {
+    const idealPositiveSolutionsDistanceValues = idealSolutionsDistance.positive[key];
+    const idealNegativeSolutionsDistanceValues = idealSolutionsDistance.negative[key];
 
-  for (const key in groupedIdealPositiveSolutionsDistance) {
-    const idealPositiveSolutionsDistanceValues =
-      groupedIdealPositiveSolutionsDistance[key];
-    sumIdealSolutionsDistanceValues.positive = sumFuzzyNumbers(
-      idealPositiveSolutionsDistanceValues
-    );
-    const idealNegativeSolutionsDistanceValues =
-      groupedIdealNegativeSolutionsDistance[key];
-    sumIdealSolutionsDistanceValues.negative = sumFuzzyNumbers(
-      idealNegativeSolutionsDistanceValues
-    );
+    idealPositiveSolutionsDistanceValues.forEach((positiveDistance, index) => {
+      const negativeDistance = idealNegativeSolutionsDistanceValues[index];
+
+      if (!alternativesClosenessCoefficient[index]) {
+        alternativesClosenessCoefficient[index] = {
+          positive: 0,
+          negative: 0,
+        };
+      }
+
+      alternativesClosenessCoefficient[index].positive += positiveDistance;
+      alternativesClosenessCoefficient[index].negative += negativeDistance;
+    });
   }
 
-  for (const key in sumIdealSolutionsDistanceValues.positive) {
-    alternativesClosenessCoefficient[key] =
-      sumIdealSolutionsDistanceValues.negative[key] /
-      (sumIdealSolutionsDistanceValues.positive[key] +
-        sumIdealSolutionsDistanceValues.negative[key]);
+  for (const key in alternativesClosenessCoefficient) {
+    const { positive, negative } = alternativesClosenessCoefficient[key];
+    alternativesClosenessCoefficient[key] = negative / (positive + negative);
   }
 
   return alternativesClosenessCoefficient;

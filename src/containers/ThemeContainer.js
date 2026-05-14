@@ -81,10 +81,6 @@ export default function ThemeContainer({ dashboard }) {
 
   darkTheme = responsiveFontSizes(darkTheme);
 
-  const backgroundStyles = {
-    backgroundColor: "#0f0f0f",
-  };
-
   return (
     <ThemeProvider theme={darkTheme}>
       <Container maxWidth="lg"> {dashboard}</Container>

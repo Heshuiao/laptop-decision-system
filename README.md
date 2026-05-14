@@ -1,84 +1,81 @@
-# FUZZY TOPSIS
+# 大学生笔记本电脑智能选购系统
 
-**Fuzzy TOPSIS** is a multi-criteria decision-making (MCDM) method used to determine the best alternative among a set of options by considering multiple criteria and their relative importance under fuzzy conditions.
+这是一个面向“智能决策”课程展示的小型网页项目。系统以大学生购买笔记本电脑为场景，根据用户预算、使用偏好和多项评价指标，使用 Fuzzy TOPSIS 方法计算并输出电脑推荐排序。
 
-This project provides an interactive implementation of the Fuzzy TOPSIS method for educational, research, and practical decision-making purposes.
+## 功能概述
 
----
+- 支持选择预算范围：4500 元以内、6000 元以内、8000 元以内、预算较宽松
+- 支持选择使用偏好：综合推荐、学习便携、性能优先
+- 内置 6 个示例电脑型号
+- 使用 6 个评价指标进行综合决策
+- 根据 Fuzzy TOPSIS 算法输出综合贴近度和排序
 
-## 🎓 Academic Validation
+## 备选电脑
 
-This web application has been **tested and used in a university abroad** for studying and research work with students in **India**.
-It has been applied as a practical tool for understanding multi-criteria decision-making methods and fuzzy logic in academic environments.
+- 联想小新 Pro 14
+- 惠普战 66
+- MacBook Air M2
+- ThinkBook 14+
+- 华硕无畏 Pro 15
+- 联想拯救者 R7000
 
----
+## 决策指标
 
-## ✨ Features
+- 预算匹配
+- 性能表现
+- 续航能力
+- 便携程度
+- 屏幕体验
+- 售后可靠性
 
-* ✍️ **Flexible Input Configuration**
+## 实现思路
 
-  * Define any number of alternatives
-  * Configure multiple criteria
-  * Add multiple experts
-  * Customize linguistic terms and their fuzzy values
+系统将“很低、较低、中等、较高、很高”等语言评价转换为三角模糊数，然后通过 Fuzzy TOPSIS 完成排序：
 
-* 📊 **Interactive Decision Process**
+1. 建立电脑方案和评价指标
+2. 根据预算计算预算匹配度
+3. 根据使用偏好设置指标权重
+4. 对评价矩阵进行归一化和加权
+5. 计算正理想解和负理想解
+6. 计算每个方案的贴近度
+7. 按贴近度从高到低输出推荐结果
 
-  * Input expert estimations
-  * Automatic fuzzy aggregation
-  * Distance calculation to ideal solutions
-  * Final ranking of alternatives
+## 运行方式
 
-* 💾 **Sample Dataset Included**
+安装依赖：
 
-  * Demonstrates how the FUZZY TOPSIS method works
-  * Helps users quickly understand the workflow
+```bash
+npm install
+```
 
----
+启动项目：
 
-## 🚀 Demo
+```bash
+npm start
+```
 
-Try the live demo here:
+浏览器打开：
 
-👉 [https://silver-kataifi-7779aa.netlify.app/](https://silver-kataifi-7779aa.netlify.app/)
+```text
+http://127.0.0.1:3000
+```
 
----
+构建生产版本：
 
-## 📸 Screenshots
+```bash
+npm run build
+```
 
-### Get Started
+## 项目说明文档
 
-![example1](https://github.com/serhiidankovych/fuzzy-topsis/assets/90717067/e3c9001f-4eb5-427f-b21d-734c9f22af5b)
-![image](https://github.com/user-attachments/assets/54a3a6d7-335e-44c3-9a6d-38949c1f7656)
-![image](https://github.com/user-attachments/assets/d96a9082-7e21-4ea6-8e9b-8914bd7787ef)
-![image](https://github.com/user-attachments/assets/82a80bf1-f027-4bed-ac43-f864bcd60f35)
-![image](https://github.com/user-attachments/assets/8c6a3148-0c83-427b-8f19-dff23d8b0601)
-![image](https://github.com/user-attachments/assets/e8cf2e1c-f345-429c-b315-457f83ee1ac4)
-![image](https://github.com/user-attachments/assets/80972f6d-b057-49da-9ff4-e4af4e398050)
+更详细的课程说明见：
 
----
+```text
+项目说明.md
+```
 
-## 👥 Experts’ Estimations
+## 说明
 
-![example2](https://github.com/serhiidankovych/fuzzy-topsis/assets/90717067/e4d6b7b3-0422-440b-99fe-cabfe471d48c)
+项目中的电脑价格和评分为课程演示数据，不代表实时市场价格或真实购买建议。
 
----
-
-## 📈 Results
-
-![example3](https://github.com/serhiidankovych/fuzzy-topsis/assets/90717067/2ee9b858-ae7c-4f81-a050-0539d3f51754)
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!
-If you have ideas for improvements, bug fixes, or new features, feel free to submit a pull request!
-
-Let’s improve decision-making together 🚀
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License — see the `LICENSE` file for details.
+本项目基于 MIT 协议开源项目进行课程场景化二次开发，保留原许可证文件。
